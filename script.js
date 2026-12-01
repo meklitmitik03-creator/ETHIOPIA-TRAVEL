@@ -46,5 +46,8 @@ function toggleSidebar() {
     const sb = document.getElementById('sidebar');
     if (sb) {
         sb.classList.toggle('collapsed');
+        console.log("Sidebar toggled successfully!");
+    } else {
+        console.error("Sidebar element not found!");
     }
 }
