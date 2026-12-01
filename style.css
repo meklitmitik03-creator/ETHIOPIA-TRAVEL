@@ -23,6 +23,8 @@ body {
     border-right: 1px solid rgb(0, 0, 0);
     z-index: 1000;
     transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .sidebar.collapsed {
@@ -34,12 +36,13 @@ body {
     color: #0e0c0c;
     cursor: pointer;
     font-size: 1.5rem;
+    display: flax;
     text-align: lift;
 }
 
 .nav-links {
     list-style: none;
-    margin-top: 20px;
+    margin-top: 0;
 }
 
 .nav-links li a {
@@ -54,7 +57,7 @@ body {
 
 .nav-links li a:hover {
     color: #ffcc00;
-    background: white;
+    background: linear-gradient(green,yellow,red);
 }
 
 .nav-links li i {
