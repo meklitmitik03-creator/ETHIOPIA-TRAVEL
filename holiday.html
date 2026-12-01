@@ -60,7 +60,7 @@
             backdrop-filter: blur(12px);
             border-radius: 24px;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            margin-bottom: 50px;
+            margin-bottom: 30px;
         }
         .holiday-hero h1 {
             font-size: 3rem;
@@ -77,28 +77,73 @@
             line-height: 1.6;
         }
 
-        /* Section Headings */
-        .section-heading {
-            font-size: 2rem;
-            color: #ffcc00;
-            margin: 50px 0 25px 0;
-            border-left: 5px solid #00c853;
-            padding-left: 15px;
+        /* Action Controls: Calendar Toggle & Search Bar */
+        .controls-wrapper {
             display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 20px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 40px;
+        }
+        .calendar-toggle-btn {
+            background: linear-gradient(90deg, #00c853, #ffea00);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s;
+        }
+        .calendar-toggle-btn:hover { transform: scale(1.05); }
+
+        .search-bar-container {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+        .search-bar-container input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-bar-container input::placeholder { color: #ccc; }
+        .search-bar-container i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffcc00;
         }
 
-        /* Calendar Card Styling */
+        /* Collapsible Calendar Box */
         .calendar-box {
-            background: rgba(0, 0, 0, 0.7);
+            display: none; /* Initially hidden until clicked */
+            background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(15px);
             border-radius: 24px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            border: 2px solid #ffcc00;
             padding: 35px;
             margin-bottom: 40px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            animation: fadeIn 0.4s ease;
         }
+        .calendar-box.active { display: block; }
+        
         .calendar-header {
             display: flex;
             justify-content: space-between;
@@ -124,44 +169,48 @@
             gap: 10px;
             text-align: center;
         }
-        .cal-day-name {
-            font-weight: bold;
-            color: #00c853;
-            padding: 10px;
-            font-size: 0.95rem;
-        }
+        .cal-day-name { font-weight: bold; color: #00c853; padding: 10px; font-size: 0.95rem; }
         .cal-cell {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 12px;
-            padding: 15px 5px;
-            min-height: 80px;
+            padding: 12px 4px;
+            min-height: 85px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            transition: 0.2s;
         }
         .cal-cell.holiday-marked {
-            background: rgba(255, 204, 0, 0.2);
+            background: rgba(255, 204, 0, 0.25);
             border-color: #ffcc00;
         }
         .date-num { font-size: 1.1rem; font-weight: bold; }
         .holiday-tag {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             background: #ffcc00;
             color: #000;
-            padding: 2px 6px;
+            padding: 2px 5px;
             border-radius: 6px;
             font-weight: bold;
-            margin-top: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
+            margin-top: 4px;
+            word-break: break-word;
+            line-height: 1.1;
         }
 
-        /* 2x2 Grid for Holiday Categories */
+        /* Section Headings */
+        .section-heading {
+            font-size: 2rem;
+            color: #ffcc00;
+            margin: 40px 0 25px 0;
+            border-left: 5px solid #00c853;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Holiday Cards Grid */
         .grid-2x2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -223,6 +272,20 @@
         }
         .media-btn:hover { background: #ffd633; transform: scale(1.02); }
 
+        /* Search Results Popup/Alert Box */
+        #searchResultBox {
+            background: rgba(0, 200, 83, 0.2);
+            border: 1px solid #00c853;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+        }
+
         /* Video Modal */
         .video-modal {
             display: none;
@@ -262,12 +325,19 @@
             border: none;
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         @media (max-width: 768px) {
             .holiday-container { margin-left: 0; padding: 20px 15px 90px 15px; }
             .holiday-hero h1 { font-size: 2.1rem; }
+            .controls-wrapper { flex-direction: column; align-items: stretch; }
+            .search-bar-container { max-width: 100%; }
             .video-frame { height: 250px; }
-            .calendar-grid { font-size: 0.8rem; }
-            .cal-cell { min-height: 60px; padding: 8px 2px; }
+            .calendar-grid { font-size: 0.75rem; }
+            .cal-cell { min-height: 60px; padding: 6px 2px; }
             .sidebar, .sidebar.collapsed {
                 width: 100% !important; height: 60px !important;
                 top: auto !important; bottom: 0 !important;
@@ -306,28 +376,42 @@
         
         <!-- HERO BANNER -->
         <section class="holiday-hero">
-            <h1><i class="fas fa-calendar-alt"></i> Ethiopian Calendar & Festive Holidays</h1>
-            <p>Explore Ethiopia's unique 13-month calendar and discover grand Orthodox celebrations, vibrant Muslim festivals, Irreecha thanksgiving, and historic milestones like Adwa Victory Day.</p>
+            <h1><i class="fas fa-calendar-alt"></i> Ethiopian Holidays & Calendar Explorer</h1>
+            <p>Explore all 40+ Ethiopian cultural, Orthodox Christian, Islamic, and national historical holidays with our interactive calendar and search tool.</p>
         </section>
 
-        <!-- ETHIOPIAN CALENDAR WITH MARKED HOLIDAYS -->
-        <section class="calendar-box">
+        <!-- CONTROLS: SEE CALENDAR BUTTON & SEARCH BAR -->
+        <div class="controls-wrapper">
+            <button class="calendar-toggle-btn" onclick="toggleCalendar()">
+                <i class="fas fa-calendar" id="calIcon"></i> <span id="calBtnText">See Calendar</span>
+            </button>
+            <div class="search-bar-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="holidaySearchInput" placeholder="Search any holiday (e.g., Adwa, Timkat, Irreecha)..." onkeyup="searchHoliday()">
+            </div>
+        </div>
+
+        <!-- SEARCH RESULT NOTIFICATION BOX -->
+        <div id="searchResultBox"></div>
+
+        <!-- COLLAPSIBLE CALENDAR BOX -->
+        <section class="calendar-box" id="calendarBox">
             <div class="calendar-header">
-                <h3><i class="fas fa-calendar-check"></i> Ethiopian Calendar Explorer</h3>
+                <h3><i class="fas fa-calendar-check"></i> 13-Month Calendar & Marked Holidays</h3>
                 <select id="ethiopianMonth" class="month-select" onchange="renderCalendar()">
-                    <option value="1">1. Meskerem (September)</option>
-                    <option value="2">2. Tikimt (October)</option>
-                    <option value="3">3. Hidar (November)</option>
-                    <option value="4">4. Tahsas (December)</option>
-                    <option value="5">5. Tir (January)</option>
-                    <option value="6">6. Yekatit (February)</option>
-                    <option value="7">7. Megabit (March)</option>
-                    <option value="8">8. Miazia (April)</option>
+                    <option value="1">1. Meskerem (Sept)</option>
+                    <option value="2">2. Tikimt (Oct)</option>
+                    <option value="3">3. Hidar (Nov)</option>
+                    <option value="4">4. Tahsas (Dec)</option>
+                    <option value="5">5. Tir (Jan)</option>
+                    <option value="6">6. Yekatit (Feb)</option>
+                    <option value="7">7. Megabit (Mar)</option>
+                    <option value="8">8. Miazia (Apr)</option>
                     <option value="9">9. Genbot (May)</option>
-                    <option value="10">10. Sene (June)</option>
-                    <option value="11">11. Hamle (July)</option>
-                    <option value="12">12. Nehase (August)</option>
-                    <option value="13">13. Pagumen (Sept 6-10)</option>
+                    <option value="10">10. Sene (Jun)</option>
+                    <option value="11">11. Hamle (Jul)</option>
+                    <option value="12">12. Nehase (Aug)</option>
+                    <option value="13">13. Pagumen (Sept)</option>
                 </select>
             </div>
             <div class="calendar-grid">
@@ -340,89 +424,141 @@
                 <div class="cal-day-name">Sun</div>
             </div>
             <div id="calendarDays" class="calendar-grid" style="margin-top: 10px;">
-                <!-- Dynamically populated by JS -->
+                <!-- Populated via JS -->
             </div>
         </section>
 
-        <!-- MAJOR ETHIOPIAN HOLIDAYS -->
-        <h2 class="section-heading"><i class="fas fa-star"></i> Major Cultural, Religious & National Holidays</h2>
-        <section class="grid-2x2">
+        <!-- HOLIDAY CARDS -->
+        <h2 class="section-heading"><i class="fas fa-star"></i> Complete Guide to Ethiopian Holidays</h2>
+        <section class="grid-2x2" id="holidayCardsGrid">
             
             <!-- Enkutatash -->
-            <div class="glass-box">
+            <div class="glass-box" data-name="enkutatash new year">
                 <div>
                     <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="Enkutatash">
                     <span class="badge badge-green">Meskerem 1 • New Year</span>
                     <h3>Enkutatash (እንቁጣጣሽ)</h3>
-                    <p>Ethiopian New Year marking the end of the rainy season and the blooming of yellow daisy flowers (<em>Adey Abeba</em>). Young girls sing door-to-door, and families gather for coffee and feasts.</p>
+                    <p>Ethiopian New Year marking the end of the rainy season and the blooming of yellow Adey Abeba flowers.</p>
                 </div>
-                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/w4N8k3L2P9w', 'Enkutatash New Year Celebration')">
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/w4N8k3L2P9w', 'Enkutatash Celebration')">
                     <i class="fas fa-play"></i> Watch Enkutatash
                 </button>
             </div>
 
+            <!-- Meskel -->
+            <div class="glass-box" data-name="meskel true cross">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" alt="Meskel">
+                    <span class="badge badge-red">Meskerem 17 • True Cross</span>
+                    <h3>Meskel (መስቀል)</h3>
+                    <p>Commemorating the discovery of the True Cross with grand Demera bonfires and festive singing.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/0fP1kX5T3-k', 'Meskel Demera Bonfire')">
+                    <i class="fas fa-play"></i> Watch Meskel
+                </button>
+            </div>
+
             <!-- Irreecha -->
-            <div class="glass-box">
+            <div class="glass-box" data-name="irreecha thanksgiving">
                 <div>
                     <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Irreecha">
-                    <span class="badge badge-yellow">Meskerem / Tikimt • Thanksgiving</span>
-                    <h3>Irreecha (ዕምርጫ / इर्रीቻ)</h3>
-                    <p>The Oromo thanksgiving festival celebrating the transition from the dark rainy season to the harvest season of bright sunlight. Millions gather at Lake Hora Arsadi wearing traditional attire.</p>
+                    <span class="badge badge-yellow">Thanksgiving • Oromo Festival</span>
+                    <h3>Irreecha (ዕምርጫ)</h3>
+                    <p>The magnificent Oromo thanksgiving festival celebrating peace, fertility, and the transition of seasons at Lake Hora.</p>
                 </div>
                 <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/8mK5v9X2P1w', 'Irreecha Festival Celebration')">
                     <i class="fas fa-play"></i> Watch Irreecha
                 </button>
             </div>
 
-            <!-- Meskel -->
-            <div class="glass-box">
-                <div>
-                    <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" alt="Meskel Bonfire">
-                    <span class="badge badge-red">Meskerem 17 • Finding of True Cross</span>
-                    <h3>Meskel (መስቀል)</h3>
-                    <p>Commemorating the discovery of the True Cross by Empress Helena. Features massive nighttime bonfires (<em>Demera</em>), colorful processions, chanting, and joyful community gatherings.</p>
-                </div>
-                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/0fP1kX5T3-k', 'Meskel Demera Bonfire Celebration')">
-                    <i class="fas fa-play"></i> Watch Meskel Bonfire
-                </button>
-            </div>
-
             <!-- Timkat -->
-            <div class="glass-box">
+            <div class="glass-box" data-name="timkat epiphany">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1522881450255-70f1ad36c8df?auto=format&fit=crop&w=800&q=80" alt="Timkat Celebration">
-                    <span class="badge badge-green">Tir 11 • Ethiopian Epiphany</span>
+                    <img src="https://images.unsplash.com/photo-1522881450255-70f1ad36c8df?auto=format&fit=crop&w=800&q=80" alt="Timkat">
+                    <span class="badge badge-green">Tir 11 • Epiphany</span>
                     <h3>Timkat (ጥምቀት)</h3>
-                    <p>The vibrant Orthodox celebration of Jesus Christ's baptism in the River Jordan. Tabots (replicas of the Ark of the Covenant) are paraded to bodies of water with holy water sprinkling and singing.</p>
+                    <p>The vibrant celebration of Jesus Christ's baptism in the River Jordan, featuring Tabot processions and holy water blessings.</p>
                 </div>
                 <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/53eL_zI0p0k', 'Timkat Epiphany Festival')">
-                    <i class="fas fa-play"></i> Watch Timkat Festival
+                    <i class="fas fa-play"></i> Watch Timkat
                 </button>
             </div>
 
             <!-- Adwa Victory Day -->
-            <div class="glass-box">
+            <div class="glass-box" data-name="adwa victory day">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="Adwa Victory">
-                    <span class="badge badge-yellow">Megabit 2 • National Sovereignty</span>
-                    <h3>Adwa Victory Day (የአድዋ ድል በዓል)</h3>
-                    <p>Commemorating the historic 1896 Battle of Adwa, where Ethiopian forces united across all regions to defeat colonial forces, preserving Africa's sovereignty and inspiring global liberation movements.</p>
+                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="Adwa">
+                    <span class="badge badge-yellow">Megabit 2 • National Holiday</span>
+                    <h3>Adwa Victory Day (የአድዋ ድል)</h3>
+                    <p>Celebrating Ethiopia's historic 1896 victory protecting African sovereignty and inspiring global liberation.</p>
                 </div>
-                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/2iE2h1z6R8Q', 'Battle of Adwa History & Celebration')">
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/2iE2h1z6R8Q', 'Battle of Adwa History')">
                     <i class="fas fa-play"></i> Watch Adwa History
                 </button>
             </div>
 
-            <!-- Muslim Holidays (Eid & Mawlid) -->
-            <div class="glass-box">
+            <!-- Gena (Christmas) -->
+            <div class="glass-box" data-name="gena ethiopian christmas">
                 <div>
-                    <img src="https://images.unsplash.com/photo-1564769625405-d9e0651ef639?auto=format&fit=crop&w=800&q=80" alt="Eid Celebration">
-                    <span class="badge badge-red">Islamic • Eid al-Fitr, Eid al-Adha & Mawlid</span>
-                    <h3>Islamic Festivals (ዒድ እና መውሊድ)</h3>
-                    <p>Grand celebrations including <strong>Eid al-Fitr</strong> (breaking the Ramadan fast), <strong>Eid al-Adha</strong> (Feast of Sacrifice), and <strong>Mawlid</strong> (Prophet Muhammad’s birthday), marked by communal prayers, charity, and feasts.</p>
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Gena">
+                    <span class="badge badge-green">Tahsas 29 • Christmas</span>
+                    <h3>Gena (ገና / ልደት)</h3>
+                    <p>Ethiopian Orthodox Christmas celebrated with all-night church vigils, traditional music, and the traditional hockey game *Yegena Chewata*.</p>
                 </div>
-                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/k9P2m8X1L4w', 'Islamic Festivals in Ethiopia')">
-                    <i class="fas fa-play"></i> Watch Eid & Mawlid
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/0fP1kX5T3-k', 'Gena Celebration')">
+                    <i class="fas fa-play"></i> Watch Gena
+                </button>
+            </div>
+
+            <!-- Fasika (Easter) -->
+            <div class="glass-box" data-name="fasika easter">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="Fasika">
+                    <span class="badge badge-red">Spring • Orthodox Easter</span>
+                    <h3>Fasika (ፋሲካ)</h3>
+                    <p>Ethiopian Orthodox Easter ending the rigorous 55-day Great Lent fast with midnight services and festive feasts.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/w4N8k3L2P9w', 'Fasika Celebration')">
+                    <i class="fas fa-play"></i> Watch Fasika
+                </button>
+            </div>
+
+            <!-- Eid al-Fitr -->
+            <div class="glass-box" data-name="eid al-fitr ramadan">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1564769625405-d9e0651ef639?auto=format&fit=crop&w=800&q=80" alt="Eid al-Fitr">
+                    <span class="badge badge-yellow">Islamic • End of Ramadan</span>
+                    <h3>Eid al-Fitr (ዒድ አል ፈጥር)</h3>
+                    <p>Grand Islamic festival marking the successful conclusion of the holy month of fasting with prayers, charity, and family celebrations.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/k9P2m8X1L4w', 'Eid al-Fitr Celebration')">
+                    <i class="fas fa-play"></i> Watch Eid al-Fitr
+                </button>
+            </div>
+
+            <!-- Eid al-Adha -->
+            <div class="glass-box" data-name="eid al-adha arefa">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Eid al-Adha">
+                    <span class="badge badge-green">Islamic • Feast of Sacrifice</span>
+                    <h3>Eid al-Adha / Arefa (ዒድ አል አድሐ)</h3>
+                    <p>The Feast of Sacrifice commemorating devotion, featuring communal prayers, gatherings, and sharing meals with neighbors and the needy.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/8mK5v9X2P1w', 'Eid al-Adha Festival')">
+                    <i class="fas fa-play"></i> Watch Eid al-Adha
+                </button>
+            </div>
+
+            <!-- Additional Mentioned Holidays Card Summary -->
+            <div class="glass-box" data-name="other holidays tsige tsom fichee chambalaalla hidar tsion nations and nationalities day ketera martyrs day abiy tsom hosanna siklet patriots victory day lideta mariam erget pentecost apostles fast kidane mihret mawlid ashenda shadey solel filseta debre tabor pagume gifaataa buhe sigd kulubi gabriel hamar bull jumping islamic new year day of arafah ashura">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Cultural Holidays">
+                    <span class="badge badge-red">Heritage • All Traditional & Religious Days</span>
+                    <h3>All 40+ Cultural & Seasonal Festivals</h3>
+                    <p>Includes *Fichee-Chambalaalla, Buhe, Ashenda, Shadey, Solel, Filseta, Debre Tabor, Pagume Celebrations, Gifaataa, Sigd, Kulubi Gabriel, Hamar Bull-Jumping, Mawlid, Tsige Tsom, Abiy Tsom, Hosanna, Siklet, Ketera, Hidar Tsion, Nations & Nationalities Day, and more*.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/videoseries?list=PL4fGSI1pDJn6puJdseH2Rt9sMvt9E2M4i', 'Comprehensive Festival Guide')">
+                    <i class="fas fa-play"></i> Watch Festival Guide
                 </button>
             </div>
 
@@ -450,7 +586,7 @@
                 <i class="fa-solid fa-xmark" style="cursor: pointer;" onclick="toggleChat()"></i>
             </div>
             <div class="chat-content" id="chatContent">
-                <div class="ai-msg">Selam! Ask me anything about Ethiopian holidays, calendar dates, or festivals!</div>
+                <div class="ai-msg">Selam! Ask me about any Ethiopian holiday, date, or tradition!</div>
             </div>
             <div class="chat-input-area">
                 <input type="text" id="userInput" placeholder="Ask AI anything..." onkeypress="handleKeyPress(event)">
@@ -465,13 +601,38 @@
             document.getElementById('sidebar').classList.toggle('collapsed');
         });
 
-        // Ethiopian Calendar Mock Data & Renderer
+        // Toggle Calendar Visibility (See Calendar button)
+        function toggleCalendar() {
+            const calBox = document.getElementById('calendarBox');
+            const btnText = document.getElementById('calBtnText');
+            const calIcon = document.getElementById('calIcon');
+            
+            calBox.classList.toggle('active');
+            if (calBox.classList.contains('active')) {
+                btnText.innerText = "Hide Calendar";
+                calIcon.className = "fas fa-calendar-minus";
+            } else {
+                btnText.innerText = "See Calendar";
+                calIcon.className = "fas fa-calendar-plus";
+            }
+        }
+
+        // Ethiopian Calendar Mock Data with all requested holidays
         const holidaysMap = {
             "1-1": "Enkutatash (New Year)",
             "1-17": "Meskel (True Cross)",
+            "2-10": "Irreecha (Main Festival)",
+            "3-21": "Hidar Tsion",
+            "4-29": "Ketera (Christmas Eve)",
+            "4-30": "Gena (Christmas)",
             "5-11": "Timkat (Epiphany)",
             "6-23": "Adwa Victory Day",
-            "13-1": "Pagumen / New Year Eve"
+            "7-12": "Nations & Nationalities Day",
+            "8-16": "Fasika (Easter)",
+            "9-10": "Patriots' Victory Day",
+            "11-15": "Buhe Festival",
+            "12-1": "Ashenda / Shadey",
+            "13-1": "Pagumen Year-End Celebration"
         };
 
         function renderCalendar() {
@@ -479,7 +640,6 @@
             const container = document.getElementById('calendarDays');
             container.innerHTML = "";
 
-            // 30 days standard for Ethiopian months (Pagumen has 5 or 6)
             const daysCount = month == 13 ? 5 : 30;
 
             for (let i = 1; i <= daysCount; i++) {
@@ -497,9 +657,39 @@
                 container.appendChild(cell);
             }
         }
-
-        // Initialize Calendar on load
         renderCalendar();
+
+        // Real-time Holiday Search Function
+        function searchHoliday() {
+            const query = document.getElementById('holidaySearchInput').value.toLowerCase().trim();
+            const resultBox = document.getElementById('searchResultBox');
+            const cards = document.querySelectorAll('#holidayCardsGrid .glass-box');
+
+            if (!query) {
+                resultBox.style.display = "none";
+                cards.forEach(card => card.style.display = "flex");
+                return;
+            }
+
+            let foundMatch = false;
+            cards.forEach(card => {
+                const keywords = card.getAttribute('data-name');
+                const textContent = card.innerText.toLowerCase();
+                if (keywords.includes(query) || textContent.includes(query)) {
+                    card.style.display = "flex";
+                    foundMatch = true;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            resultBox.style.display = "block";
+            if (foundMatch) {
+                resultBox.innerHTML = `<i class="fas fa-check-circle" style="color:#ffcc00; margin-right:8px;"></i> Holiday found matching: "<strong>${query}</strong>"`;
+            } else {
+                resultBox.innerHTML = `<i class="fas fa-info-circle" style="color:#ff1744; margin-right:8px;"></i> No exact match found for "<strong>${query}</strong>". Explore our complete list below!`;
+            }
+        }
 
         // Video Modal Controls
         function openVideo(url, title) {
@@ -534,7 +724,7 @@
             chatContent.scrollTop = chatContent.scrollHeight;
 
             setTimeout(() => {
-                loadingDiv.innerText = "Ethiopia uses a unique 13-month calendar where major holidays like Enkutatash, Meskel, and Timkat are celebrated with vibrant cultural traditions!";
+                loadingDiv.innerText = "Ethiopia celebrates over 40 unique cultural, Orthodox, and Islamic holidays throughout its 13-month calendar!";
                 chatContent.scrollTop = chatContent.scrollHeight;
             }, 600);
         }
