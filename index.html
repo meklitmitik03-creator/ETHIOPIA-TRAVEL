@@ -125,6 +125,10 @@
     </div>
 
     <script>
+     function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            sb.classList.toggle('collapsed');
+        }   
       
 // This function sends the message to your Node.js server
 async function sendMessage() {
