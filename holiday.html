@@ -1,204 +1,546 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <title>EthioTravel - Ethiopian Holidays & Calendar</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Ethiopian Holidays - EthioTravel AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+    <meta name="theme-color" content="#2e7d32">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { background: #000; color: white; margin: 0; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
-        
-        /* Manual Scroll - Hidden Scrollbar */
-        .main-scroll-wrapper {
-            height: 100vh;
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
             overflow-y: auto;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+            background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: 'Inter', -apple-system, sans-serif;
         }
-        .main-scroll-wrapper::-webkit-scrollbar { display: none; }
 
-        /* Sticky Search Header */
-        .search-area {
-            position: sticky;
+        /* Sidebar Styling */
+        .sidebar {
+            position: fixed;
             top: 0;
-            background: rgba(0,0,0,0.9);
-            padding: 80px 20px 20px 80px;
-            z-index: 100;
+            left: 0;
+            height: 100vh;
+            width: 180px;
+            background: linear-gradient(to bottom, #008844, #ffcc00, #ee334e);
+            z-index: 1001;
+            transition: width 0.3s ease;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        .sidebar.collapsed { width: 70px; }
+        .sidebar.collapsed .link-text { display: none; }
+        .toggle-btn { padding: 18px 25px; color: #000; cursor: pointer; font-size: 1.4rem; }
+        .nav-links { list-style: none; padding: 0; margin: 0; }
+        .nav-links li a {
+            display: flex; align-items: center; color: #000; font-weight: 700;
+            text-decoration: none; padding: 14px 25px; white-space: nowrap;
+        }
+        .nav-links li a:hover { background: rgba(255, 255, 255, 0.45); }
+        .nav-links li i { font-size: 1.25rem; min-width: 25px; }
+        .link-text { margin-left: 15px; }
+
+        /* Main Container */
+        .holiday-container {
+            margin-left: 70px;
+            padding: 50px 6% 100px 6%;
+            max-width: 1300px;
+        }
+
+        /* Hero Banner */
+        .holiday-hero {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 50px;
+        }
+        .holiday-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #00c853, #ffea00, #ff1744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .holiday-hero p {
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            line-height: 1.6;
+        }
+
+        /* Section Headings */
+        .section-heading {
+            font-size: 2rem;
+            color: #ffcc00;
+            margin: 50px 0 25px 0;
+            border-left: 5px solid #00c853;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Calendar Card Styling */
+        .calendar-box {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .calendar-header h3 { font-size: 1.8rem; color: #ffcc00; }
+        .month-select {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid #ffcc00;
+            padding: 8px 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            outline: none;
+            cursor: pointer;
+        }
+        .month-select option { background: #111; color: white; }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
             text-align: center;
         }
-        .search-bar {
-            width: 100%; max-width: 500px; padding: 15px 25px;
-            border-radius: 50px; border: 1px solid #333;
-            background: #111; color: white; outline: none;
+        .cal-day-name {
+            font-weight: bold;
+            color: #00c853;
+            padding: 10px;
+            font-size: 0.95rem;
+        }
+        .cal-cell {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px 5px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.2s;
+        }
+        .cal-cell.holiday-marked {
+            background: rgba(255, 204, 0, 0.2);
+            border-color: #ffcc00;
+        }
+        .date-num { font-size: 1.1rem; font-weight: bold; }
+        .holiday-tag {
+            font-size: 0.7rem;
+            background: #ffcc00;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
         }
 
-        /* Holiday Grid (Two Columns) */
-        .holiday-grid {
+        /* 2x2 Grid for Holiday Categories */
+        .grid-2x2 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 25px;
-            padding: 20px 20px 100px 100px;
-            max-width: 1200px;
-            margin: 0 auto;
         }
 
-        .holiday-card {
-            background: #161616; border-radius: 20px; overflow: hidden;
-            border: 1px solid #222; transition: 0.3s;
+        .glass-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 25px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-        .holiday-card:hover { border-color: #ffca28; transform: scale(1.02); }
-        .holiday-card img { width: 100%; height: 280px; object-fit: cover; }
-        
-        .holiday-info { padding: 20px; }
-        .holiday-info h3 { margin: 0; color: #ffca28; font-size: 1.6rem; }
-        .holiday-info p { font-size: 0.9rem; color: #bbb; margin: 10px 0 20px; line-height: 1.5; }
+        .glass-box:hover {
+            transform: translateY(-5px);
+            border-color: #ffcc00;
+        }
+        .glass-box img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .badge-green { background: #008844; color: #fff; }
+        .badge-yellow { background: #ffcc00; color: #000; }
+        .badge-red { background: #ee334e; color: #fff; }
 
-        .explore-btn {
-            width: 100%; padding: 12px;
-            background: #ffca28; border: none; border-radius: 10px;
-            font-weight: bold; cursor: pointer; color: #000;
-            text-transform: uppercase;
+        .glass-box h3 { font-size: 1.4rem; margin-bottom: 8px; color: #fff; }
+        .glass-box p { font-size: 0.95rem; color: #ccc; line-height: 1.5; margin-bottom: 15px; }
+
+        .media-btn {
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            width: 100%;
+        }
+        .media-btn:hover { background: #ffd633; transform: scale(1.02); }
+
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .video-modal.active { display: flex; }
+        .modal-content {
+            background: #111;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #ffcc00;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: -15px; right: -15px;
+            background: #ee334e;
+            color: white;
+            border: none;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .video-frame {
+            width: 100%;
+            height: 420px;
+            border-radius: 12px;
+            border: none;
         }
 
-        /* Sidebar & Chat Box (Locked Structure) */
-        .sidebar.collapsed { width: 60px; }
-        .sidebar.collapsed .link-text { display: none; }
-        #sidebar { z-index: 1001; }
-        .ai-chat-wrapper { z-index: 3000; }
-
-        @media (max-width: 800px) {
-            .holiday-grid { grid-template-columns: 1fr; padding-left: 70px; }
+        @media (max-width: 768px) {
+            .holiday-container { margin-left: 0; padding: 20px 15px 90px 15px; }
+            .holiday-hero h1 { font-size: 2.1rem; }
+            .video-frame { height: 250px; }
+            .calendar-grid { font-size: 0.8rem; }
+            .cal-cell { min-height: 60px; padding: 8px 2px; }
+            .sidebar, .sidebar.collapsed {
+                width: 100% !important; height: 60px !important;
+                top: auto !important; bottom: 0 !important;
+                display: flex; flex-direction: row;
+                background: linear-gradient(to right, #008844, #ffcc00, #ee334e);
+            }
+            .sidebar .toggle-btn { display: none; }
+            .sidebar .nav-links { display: flex; flex-direction: row; width: 100%; justify-content: space-around; }
+            .sidebar .link-text { display: none !important; }
         }
     </style>
 </head>
 <body>
 
+    <!-- SIDEBAR NAVIGATION -->
     <nav class="sidebar collapsed" id="sidebar">
-        <div class="toggle-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></div>
+        <div class="toggle-btn" id="toggleBtn">
+            <i class="fas fa-bars"></i>
+        </div>
         <ul class="nav-links">
             <li><a href="index.html"><i class="fas fa-home"></i><span class="link-text">Home</span></a></li>
             <li><a href="culture.html"><i class="fas fa-users"></i><span class="link-text">Culture</span></a></li>
-            <li><a href="holiday.html" style="color:#ffca28"><i class="fas fa-star"></i><span class="link-text">Holidays</span></a></li>
+            <li><a href="history.html"><i class="fas fa-monument"></i><span class="link-text">History</span></a></li>
+            <li><a href="land.html"><i class="fas fa-mountain"></i><span class="link-text">Land</span></a></li>
+            <li><a href="animal.html"><i class="fas fa-hippo"></i><span class="link-text">Animals</span></a></li>
+            <li><a href="geography.html"><i class="fas fa-globe-africa"></i><span class="link-text">Geography</span></a></li>
+            <li><a href="hotel.html"><i class="fas fa-hotel"></i><span class="link-text">Hotels</span></a></li>
+            <li><a href="information.html"><i class="fas fa-info-circle"></i><span class="link-text">Info</span></a></li> 
+            <li><a href="donationhub.html"><i class="fas fa-hand-holding-heart"></i><span class="link-text">Donate</span></a></li>
+            <li><a href="emergency.html"><i class="fas fa-phone"></i><span class="link-text">Emergency</span></a></li>
         </ul>
     </nav>
 
-    <div class="main-scroll-wrapper">
-        <div class="search-area">
-            <input type="text" id="holidaySearch" class="search-bar" placeholder="Search Meskel, Timkat, Eid..." onkeyup="filterHoliday()">
-        </div>
+    <!-- MAIN CONTENT -->
+    <main class="holiday-container">
+        
+        <!-- HERO BANNER -->
+        <section class="holiday-hero">
+            <h1><i class="fas fa-calendar-alt"></i> Ethiopian Calendar & Festive Holidays</h1>
+            <p>Explore Ethiopia's unique 13-month calendar and discover grand Orthodox celebrations, vibrant Muslim festivals, Irreecha thanksgiving, and historic milestones like Adwa Victory Day.</p>
+        </section>
 
-        <div class="holiday-grid" id="holidayGrid">
+        <!-- ETHIOPIAN CALENDAR WITH MARKED HOLIDAYS -->
+        <section class="calendar-box">
+            <div class="calendar-header">
+                <h3><i class="fas fa-calendar-check"></i> Ethiopian Calendar Explorer</h3>
+                <select id="ethiopianMonth" class="month-select" onchange="renderCalendar()">
+                    <option value="1">1. Meskerem (September)</option>
+                    <option value="2">2. Tikimt (October)</option>
+                    <option value="3">3. Hidar (November)</option>
+                    <option value="4">4. Tahsas (December)</option>
+                    <option value="5">5. Tir (January)</option>
+                    <option value="6">6. Yekatit (February)</option>
+                    <option value="7">7. Megabit (March)</option>
+                    <option value="8">8. Miazia (April)</option>
+                    <option value="9">9. Genbot (May)</option>
+                    <option value="10">10. Sene (June)</option>
+                    <option value="11">11. Hamle (July)</option>
+                    <option value="12">12. Nehase (August)</option>
+                    <option value="13">13. Pagumen (Sept 6-10)</option>
+                </select>
+            </div>
+            <div class="calendar-grid">
+                <div class="cal-day-name">Mon</div>
+                <div class="cal-day-name">Tue</div>
+                <div class="cal-day-name">Wed</div>
+                <div class="cal-day-name">Thu</div>
+                <div class="cal-day-name">Fri</div>
+                <div class="cal-day-name">Sat</div>
+                <div class="cal-day-name">Sun</div>
+            </div>
+            <div id="calendarDays" class="calendar-grid" style="margin-top: 10px;">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+
+        <!-- MAJOR ETHIOPIAN HOLIDAYS -->
+        <h2 class="section-heading"><i class="fas fa-star"></i> Major Cultural, Religious & National Holidays</h2>
+        <section class="grid-2x2">
             
-            <div class="holiday-card">
-                <img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=600" alt="New Year">
-                <div class="holiday-info">
-                    <h3>Enkutatash (New Year)</h3>
-                    <p>Celebrated on September 11th, marking the end of the rainy season with yellow daisies (Adey Abeba).</p>
-                    <button class="explore-btn">Explore</button>
+            <!-- Enkutatash -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="Enkutatash">
+                    <span class="badge badge-green">Meskerem 1 • New Year</span>
+                    <h3>Enkutatash (እንቁጣጣሽ)</h3>
+                    <p>Ethiopian New Year marking the end of the rainy season and the blooming of yellow daisy flowers (<em>Adey Abeba</em>). Young girls sing door-to-door, and families gather for coffee and feasts.</p>
                 </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/w4N8k3L2P9w', 'Enkutatash New Year Celebration')">
+                    <i class="fas fa-play"></i> Watch Enkutatash
+                </button>
             </div>
 
-            <div class="holiday-card">
-                <img src="https://images.unsplash.com/photo-1571946080923-a81668948f52?w=600" alt="Timkat">
-                <div class="holiday-info">
-                    <h3>Timket (Epiphany)</h3>
-                    <p>The most important Orthodox festival, commemorating the baptism of Jesus in the Jordan River.</p>
-                    <button class="explore-btn">Explore</button>
+            <!-- Irreecha -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Irreecha">
+                    <span class="badge badge-yellow">Meskerem / Tikimt • Thanksgiving</span>
+                    <h3>Irreecha (ዕምርጫ / इर्रीቻ)</h3>
+                    <p>The Oromo thanksgiving festival celebrating the transition from the dark rainy season to the harvest season of bright sunlight. Millions gather at Lake Hora Arsadi wearing traditional attire.</p>
                 </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/8mK5v9X2P1w', 'Irreecha Festival Celebration')">
+                    <i class="fas fa-play"></i> Watch Irreecha
+                </button>
             </div>
 
-            <div class="holiday-card">
-                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600" alt="Christmas">
-                <div class="holiday-info">
-                    <h3>Genna (Ledet)</h3>
-                    <p>Ethiopian Christmas celebrated on January 7th with traditional games like Yegenna Chewata.</p>
-                    <button class="explore-btn">Explore</button>
+            <!-- Meskel -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?auto=format&fit=crop&w=800&q=80" alt="Meskel Bonfire">
+                    <span class="badge badge-red">Meskerem 17 • Finding of True Cross</span>
+                    <h3>Meskel (መስቀል)</h3>
+                    <p>Commemorating the discovery of the True Cross by Empress Helena. Features massive nighttime bonfires (<em>Demera</em>), colorful processions, chanting, and joyful community gatherings.</p>
                 </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/0fP1kX5T3-k', 'Meskel Demera Bonfire Celebration')">
+                    <i class="fas fa-play"></i> Watch Meskel Bonfire
+                </button>
             </div>
 
-            <div class="holiday-card">
-                <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" alt="Easter">
-                <div class="holiday-info">
-                    <h3>Fasika (Tensae)</h3>
-                    <p>Ethiopian Easter, following a 55-day fast. A time of massive family feasts and Doro Wat.</p>
-                    <button class="explore-btn">Explore</button>
+            <!-- Timkat -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1522881450255-70f1ad36c8df?auto=format&fit=crop&w=800&q=80" alt="Timkat Celebration">
+                    <span class="badge badge-green">Tir 11 • Ethiopian Epiphany</span>
+                    <h3>Timkat (ጥምቀት)</h3>
+                    <p>The vibrant Orthodox celebration of Jesus Christ's baptism in the River Jordan. Tabots (replicas of the Ark of the Covenant) are paraded to bodies of water with holy water sprinkling and singing.</p>
                 </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/53eL_zI0p0k', 'Timkat Epiphany Festival')">
+                    <i class="fas fa-play"></i> Watch Timkat Festival
+                </button>
             </div>
 
-            <div class="holiday-card">
-                <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=600" alt="Good Friday">
-                <div class="holiday-info">
-                    <h3>Siklet (Good Friday)</h3>
-                    <p>A day of deep prayer and fasting, commemorating the crucifixion of Jesus.</p>
-                    <button class="explore-btn">Explore</button>
+            <!-- Adwa Victory Day -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=80" alt="Adwa Victory">
+                    <span class="badge badge-yellow">Megabit 2 • National Sovereignty</span>
+                    <h3>Adwa Victory Day (የአድዋ ድል በዓል)</h3>
+                    <p>Commemorating the historic 1896 Battle of Adwa, where Ethiopian forces united across all regions to defeat colonial forces, preserving Africa's sovereignty and inspiring global liberation movements.</p>
                 </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/2iE2h1z6R8Q', 'Battle of Adwa History & Celebration')">
+                    <i class="fas fa-play"></i> Watch Adwa History
+                </button>
             </div>
 
-            <div class="holiday-card">
-                <img src="https://images.unsplash.com/photo-1508914127305-fa5114b81b3f?w=600" alt="Eid">
-                <div class="holiday-info">
-                    <h3>Eid al-Fitr</h3>
-                    <p>Celebrating the end of Ramadan with prayers, charity, and communal feasts across the nation.</p>
-                    <button class="explore-btn">Explore</button>
+            <!-- Muslim Holidays (Eid & Mawlid) -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1564769625405-d9e0651ef639?auto=format&fit=crop&w=800&q=80" alt="Eid Celebration">
+                    <span class="badge badge-red">Islamic • Eid al-Fitr, Eid al-Adha & Mawlid</span>
+                    <h3>Islamic Festivals (ዒድ እና መውሊድ)</h3>
+                    <p>Grand celebrations including <strong>Eid al-Fitr</strong> (breaking the Ramadan fast), <strong>Eid al-Adha</strong> (Feast of Sacrifice), and <strong>Mawlid</strong> (Prophet Muhammad’s birthday), marked by communal prayers, charity, and feasts.</p>
                 </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/k9P2m8X1L4w', 'Islamic Festivals in Ethiopia')">
+                    <i class="fas fa-play"></i> Watch Eid & Mawlid
+                </button>
             </div>
 
-            <div class="holiday-card">
-                <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=600" alt="Arefa">
-                <div class="holiday-info">
-                    <h3>Eid al-Adha (Arefa)</h3>
-                    <p>The Feast of Sacrifice, honoring the willingness of Ibrahim to obey Allah.</p>
-                    <button class="explore-btn">Explore</button>
-                </div>
-            </div>
+        </section>
 
-            <div class="holiday-card">
-                <img src="https://plus.unsplash.com/premium_photo-1695297516698-fd7a320a55e5?w=600" alt="Meskel">
-                <div class="holiday-info">
-                    <h3>Meskel</h3>
-                    <p>The Finding of the True Cross, famous for the giant Demera bonfire and yellow flowers.</p>
-                    <button class="explore-btn">Explore</button>
-                </div>
-            </div>
+    </main>
 
+    <!-- VIDEO MODAL -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeVideo()"><i class="fas fa-times"></i></button>
+            <h3 id="modalTitle" style="color: #ffcc00; margin-bottom: 12px;">Video Preview</h3>
+            <iframe class="video-frame" id="videoFrame" src="" allowfullscreen></iframe>
         </div>
     </div>
 
+    <!-- AI CHAT BOX -->
     <div class="ai-chat-wrapper">
-        <div class="chat-toggle" onclick="toggleChat()"><i class="fa-solid fa-robot"></i></div>
+        <div class="chat-toggle" onclick="toggleChat()">
+            <i class="fa-solid fa-robot"></i>
+        </div>
         <div class="chat-window" id="chatWindow">
-            <div class="chat-header"><span>Holiday AI Guide</span></div>
+            <div class="chat-header">
+                <span><i class="fa-solid fa-robot" style="margin-right: 6px;"></i> EthioTravel AI</span>
+                <i class="fa-solid fa-xmark" style="cursor: pointer;" onclick="toggleChat()"></i>
+            </div>
             <div class="chat-content" id="chatContent">
-                <div class="ai-msg">Melkam Be'al! Which holiday tradition should I explain first?</div>
+                <div class="ai-msg">Selam! Ask me anything about Ethiopian holidays, calendar dates, or festivals!</div>
             </div>
             <div class="chat-input-area">
-                <input type="text" id="userInput" placeholder="Ask AI..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <input type="text" id="userInput" placeholder="Ask AI anything..." onkeypress="handleKeyPress(event)">
                 <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
             </div>
         </div>
     </div>
 
     <script>
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('collapsed'); }
-        function toggleChat() { document.getElementById('chatWindow').classList.toggle('active'); }
+        // Sidebar Toggle
+        document.getElementById('toggleBtn').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        });
 
-        function filterHoliday() {
-            let input = document.getElementById('holidaySearch').value.toLowerCase();
-            let cards = document.getElementsByClassName('holiday-card');
-            for (let card of cards) {
-                let title = card.querySelector('h3').innerText.toLowerCase();
-                card.style.display = title.includes(input) ? "block" : "none";
+        // Ethiopian Calendar Mock Data & Renderer
+        const holidaysMap = {
+            "1-1": "Enkutatash (New Year)",
+            "1-17": "Meskel (True Cross)",
+            "5-11": "Timkat (Epiphany)",
+            "6-23": "Adwa Victory Day",
+            "13-1": "Pagumen / New Year Eve"
+        };
+
+        function renderCalendar() {
+            const month = document.getElementById('ethiopianMonth').value;
+            const container = document.getElementById('calendarDays');
+            container.innerHTML = "";
+
+            // 30 days standard for Ethiopian months (Pagumen has 5 or 6)
+            const daysCount = month == 13 ? 5 : 30;
+
+            for (let i = 1; i <= daysCount; i++) {
+                const key = `${month}-${i}`;
+                const hasHoliday = holidaysMap[key];
+
+                const cell = document.createElement('div');
+                cell.className = `cal-cell ${hasHoliday ? 'holiday-marked' : ''}`;
+                
+                let content = `<span class="date-num">${i}</span>`;
+                if (hasHoliday) {
+                    content += `<span class="holiday-tag" title="${hasHoliday}">${hasHoliday}</span>`;
+                }
+                cell.innerHTML = content;
+                container.appendChild(cell);
             }
         }
 
-        async function sendMessage() {
+        // Initialize Calendar on load
+        renderCalendar();
+
+        // Video Modal Controls
+        function openVideo(url, title) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('videoFrame').src = url + "?autoplay=1";
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeVideo() {
+            document.getElementById('videoFrame').src = "";
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        // Chat Box Controls
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('active');
+        }
+
+        function sendMessage() {
             const input = document.getElementById('userInput');
             const chatContent = document.getElementById('chatContent');
-            if(!input.value.trim()) return;
-            chatContent.innerHTML += `<div class="user-msg" style="text-align:right; margin:10px; color:#ffca28;">You: ${input.value}</div>`;
+            const message = input.value.trim();
+            if (!message) return;
+
+            chatContent.innerHTML += `<div class="user-msg" style="text-align:right; margin:10px; color:#2e7d32; font-weight:bold;">You: ${message}</div>`;
             input.value = '';
+
+            const loadingDiv = document.createElement("div");
+            loadingDiv.className = "ai-msg";
+            loadingDiv.innerText = "Thinking...";
+            chatContent.appendChild(loadingDiv);
             chatContent.scrollTop = chatContent.scrollHeight;
+
+            setTimeout(() => {
+                loadingDiv.innerText = "Ethiopia uses a unique 13-month calendar where major holidays like Enkutatash, Meskel, and Timkat are celebrated with vibrant cultural traditions!";
+                chatContent.scrollTop = chatContent.scrollHeight;
+            }, 600);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") sendMessage();
         }
     </script>
 </body>
