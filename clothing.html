@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EthioTravel - Ethiopian Traditional Clothing</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+    <meta name="theme-color" content="#2e7d32">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            overflow-y: auto;
+            background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 180px;
+            background: linear-gradient(to bottom, #008844, #ffcc00, #ee334e);
+            z-index: 1001;
+            transition: width 0.3s ease;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        .sidebar.collapsed { width: 70px; }
+        .sidebar.collapsed .link-text { display: none; }
+        .toggle-btn { padding: 18px 25px; color: #000; cursor: pointer; font-size: 1.4rem; }
+        .nav-links { list-style: none; padding: 0; margin: 0; }
+        .nav-links li a {
+            display: flex; align-items: center; color: #000; font-weight: 700;
+            text-decoration: none; padding: 14px 25px; white-space: nowrap;
+        }
+        .nav-links li a:hover { background: rgba(255, 255, 255, 0.45); }
+        .nav-links li i { font-size: 1.25rem; min-width: 25px; }
+        .link-text { margin-left: 15px; }
+
+        /* Main Container */
+        .clothing-container {
+            margin-left: 70px;
+            padding: 50px 6% 100px 6%;
+            max-width: 1300px;
+        }
+
+        /* Hero Banner */
+        .clothing-hero {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 50px;
+        }
+        .clothing-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #00c853, #ffea00, #ff1744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .clothing-hero p {
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            line-height: 1.6;
+        }
+
+        /* Section Headings */
+        .section-heading {
+            font-size: 2rem;
+            color: #ffcc00;
+            margin: 50px 0 25px 0;
+            border-left: 5px solid #00c853;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Overview Grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            align-items: center;
+        }
+        .overview-text h3 { color: #00c853; font-size: 1.5rem; margin-bottom: 12px; }
+        .overview-text p { line-height: 1.7; color: #ddd; margin-bottom: 15px; }
+        .overview-media img {
+            width: 100%;
+            border-radius: 16px;
+            border: 2px solid #ffcc00;
+            object-fit: cover;
+            height: 300px;
+        }
+
+        /* 2x2 Grid Layout */
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 25px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .glass-box:hover {
+            transform: translateY(-5px);
+            border-color: #ffcc00;
+        }
+        .glass-box img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .badge-green { background: #008844; color: #fff; }
+        .badge-yellow { background: #ffcc00; color: #000; }
+        .badge-red { background: #ee334e; color: #fff; }
+
+        .glass-box h3 { font-size: 1.4rem; margin-bottom: 8px; color: #fff; }
+        .glass-box p { font-size: 0.95rem; color: #ccc; line-height: 1.5; margin-bottom: 15px; }
+
+        .media-btn {
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            width: 100%;
+        }
+        .media-btn:hover { background: #ffd633; transform: scale(1.02); }
+
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .video-modal.active { display: flex; }
+        .modal-content {
+            background: #111;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #ffcc00;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: -15px; right: -15px;
+            background: #ee334e;
+            color: white;
+            border: none;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .video-frame {
+            width: 100%;
+            height: 420px;
+            border-radius: 12px;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .overview-grid { grid-template-columns: 1fr; }
+            .clothing-container { margin-left: 0; padding: 20px 15px 90px 15px; }
+            .clothing-hero h1 { font-size: 2.1rem; }
+            .video-frame { height: 250px; }
+            .sidebar, .sidebar.collapsed {
+                width: 100% !important; height: 60px !important;
+                top: auto !important; bottom: 0 !important;
+                display: flex; flex-direction: row;
+                background: linear-gradient(to right, #008844, #ffcc00, #ee334e);
+            }
+            .sidebar .toggle-btn { display: none; }
+            .sidebar .nav-links { display: flex; flex-direction: row; width: 100%; justify-content: space-around; }
+            .sidebar .link-text { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar collapsed" id="sidebar">
+        <div class="toggle-btn" id="toggleBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i><span class="link-text">Home</span></a></li>
+            <li><a href="culture.html"><i class="fas fa-users"></i><span class="link-text">Culture</span></a></li>
+            <li><a href="history.html"><i class="fas fa-monument"></i><span class="link-text">History</span></a></li>
+            <li><a href="land.html"><i class="fas fa-mountain"></i><span class="link-text">Land</span></a></li>
+            <li><a href="animal.html"><i class="fas fa-hippo"></i><span class="link-text">Animals</span></a></li>
+            <li><a href="geography.html"><i class="fas fa-globe-africa"></i><span class="link-text">Geography</span></a></li>
+            <li><a href="hotel.html"><i class="fas fa-hotel"></i><span class="link-text">Hotels</span></a></li>
+            <li><a href="information.html"><i class="fas fa-info-circle"></i><span class="link-text">Info</span></a></li> 
+            <li><a href="donationhub.html"><i class="fas fa-hand-holding-heart"></i><span class="link-text">Donate</span></a></li>
+            <li><a href="emergency.html"><i class="fas fa-phone"></i><span class="link-text">Emergency</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="clothing-container">
+        
+        <!-- HERO BANNER -->
+        <section class="clothing-hero">
+            <h1><i class="fas fa-tshirt"></i> Ethiopian Traditional Clothing</h1>
+            <p>Discover the elegance of Habesha Kemis, hand-spun cotton artistry, and the ceremonial attire worn across weddings, holidays, and solemn traditions[cite: 5].</p>
+            <button class="media-btn" style="max-width: 260px;" onclick="openVideo('https://www.youtube.com/embed/videoseries?list=PL4fGSI1pDJn6puJdseH2Rt9sMvt9E2M4i', 'Ethiopian Traditional Fashion Showcase')">
+                <i class="fas fa-play-circle"></i> Watch Fashion Showcase
+            </button>
+        </section>
+
+        <!-- 1. THE ART OF HABESHA KEMIS -->
+        <h2 class="section-heading"><i class="fas fa-palette"></i> 1. The Heritage of Habesha Kemis</h2>
+        <section class="overview-grid">
+            <div class="overview-text">
+                <h3>Hand-Woven Cotton & Tibeb Artistry</h3>
+                <p>Traditional Ethiopian attire is masterfully crafted from raw cotton using traditional handlooms (<em>Golut</em>). The signature garment is the <strong>Habesha Kemis</strong>—a white or cream-colored ankle-length dress worn by women, distinguished by colorful woven border patterns known as <em>Tibeb</em>.</p>
+                <p>Men traditionally wear the <strong>Netela</strong> (a lightweight cotton shawl draped over the shoulders) paired with matching white cotton trousers and a long-sleeve shirt (<em>Kamis</em>) or tunic, often worn during national celebrations, religious holidays, and family milestones.</p>
+            </div>
+            <div class="overview-media">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80" alt="Habesha Traditional Attire">
+            </div>
+        </section>
+
+        <!-- 2. CEREMONIAL & SEASONAL ATTIRE -->
+        <h2 class="section-heading"><i class="fas fa-gift"></i> 2. Ceremony & Seasonal Dress Styles</h2>
+        <section class="grid-2x2">
+            <!-- Wedding Attire -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Ethiopian Wedding Dress">
+                    <span class="badge badge-yellow">Celebration • Wedding (ሰርግ)</span>
+                    <h3>Wedding & Bridal Attire</h3>
+                    <p>Ethiopian brides wear heavily embroidered Habesha Kemis dresses glittering with golden threads (<em>Tilf</em>), complemented by matching crowns, capes (<em>Karia</em>), and intricate gold jewelry. Grooms often wear majestic velvet capes over formal white linen wear.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/8mK5v9X2P1w', 'Ethiopian Traditional Wedding Fashion')">
+                    <i class="fas fa-play"></i> Watch Wedding Styles
+                </button>
+            </div>
+
+            <!-- Funeral / Mourning Attire -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80" alt="Formal Mourning Attire">
+                    <span class="badge badge-red">Mourning • Formal (ለቅሶ)</span>
+                    <h3>Formal Mourning Attire</h3>
+                    <p>During times of grief and funerals, dress customs shift to show profound respect. Mourners traditionally wear plain white garments (without bright golden or colorful <em>Tibeb</em> borders) or subdued dark shawls, symbolizing solemnity and shared sorrow.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/k9P2m8X1L4w', 'Cultural Traditions & Ceremonies')">
+                    <i class="fas fa-play"></i> View Cultural Customs
+                </button>
+            </div>
+
+            <!-- Holiday Attire -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="Holiday Celebration">
+                    <span class="badge badge-green">Festivals • Meskel & Timkat</span>
+                    <h3>Holiday & Festival Wear</h3>
+                    <p>On grand religious and national holidays like <strong>Meskel</strong>, <strong>Timkat</strong>, and <strong>Enkutatash</strong>, streets fill with bright white outfits accented by vivid red, green, and yellow embroidered borders representing national pride.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/w4N8k3L2P9w', 'Ethiopian Holiday Celebrations')">
+                    <i class="fas fa-play"></i> Watch Holiday Styles
+                </button>
+            </div>
+
+            <!-- Regional & Daily Wear -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Regional Wear">
+                    <span class="badge badge-yellow">Regional • Cultural Diversity</span>
+                    <h3>Regional & Everyday Wear</h3>
+                    <p>Beyond the highlands, diverse ethnic groups wear unique styles—such as the colorful wrapped garments of the Oromo, the vibrant beaded cotton wear of the Afar and South Omo nations, and comfortable everyday woven wraps.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/v3L9k2M8P1w', 'Cultural Diversity & Attire')">
+                    <i class="fas fa-play"></i> Watch Regional Styles
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- VIDEO MODAL -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeVideo()"><i class="fas fa-times"></i></button>
+            <h3 id="modalTitle" style="color: #ffcc00; margin-bottom: 12px;">Video Preview</h3>
+            <iframe class="video-frame" id="videoFrame" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- AI CHAT BOX -->
+    <div class="ai-chat-wrapper">
+        <div class="chat-toggle" onclick="toggleChat()">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span><i class="fa-solid fa-robot" style="margin-right: 6px;"></i> EthioTravel AI</span>
+                <i class="fa-solid fa-xmark" style="cursor: pointer;" onclick="toggleChat()"></i>
+            </div>
+            <div class="chat-content" id="chatContent">
+                <div class="ai-msg">Selam! Want to know more about Habesha Kemis or traditional weaving? Ask me!</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Ask AI anything..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        document.getElementById('toggleBtn').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        });
+
+        // Video Modal Controls
+        function openVideo(url, title) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('videoFrame').src = url + "?autoplay=1";
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeVideo() {
+            document.getElementById('videoFrame').src = "";
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        // Chat Box Controls
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatContent = document.getElementById('chatContent');
+            const message = input.value.trim();
+            if (!message) return;
+
+            chatContent.innerHTML += `<div class="user-msg" style="text-align:right; margin:10px; color:#2e7d32; font-weight:bold;">You: ${message}</div>`;
+            input.value = '';
+
+            const loadingDiv = document.createElement("div");
+            loadingDiv.className = "ai-msg";
+            loadingDiv.innerText = "Thinking...";
+            chatContent.appendChild(loadingDiv);
+            chatContent.scrollTop = chatContent.scrollHeight;
+
+            setTimeout(() => {
+                loadingDiv.innerText = "Habesha Kemis is traditionally hand-woven from pure cotton and embellished with colorful Tibeb borders!";
+                chatContent.scrollTop = chatContent.scrollHeight;
+            }, 600);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") sendMessage();
+        }
+    </script>
+</body>
+</html>
