@@ -139,7 +139,7 @@ async function sendMessage() {
     if (!message) return;
 
     // 1. Show your message in the chat window
-    chatContent.innerHTML += <div class="user-msg" style="text-align:right; margin:10px; color:#2e7d32; font-weight:bold;">You: ${message}</div>;
+    chatContent.innerHTML += '<div class="user-msg" style="text-align:right; margin:10px; color:#2e7d32; font-weight:bold;">You: ${message}</div>;
     input.value = ''; // Clear input
 
     // 2. Add a temporary loading message
