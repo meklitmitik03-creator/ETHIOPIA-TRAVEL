@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EthioTravel - Ethiopian Traditions & Heritage</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
+    <meta name="theme-color" content="#2e7d32">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            overflow-y: auto;
+            background: linear-gradient(rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 180px;
+            background: linear-gradient(to bottom, #008844, #ffcc00, #ee334e);
+            z-index: 1001;
+            transition: width 0.3s ease;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        .sidebar.collapsed { width: 70px; }
+        .sidebar.collapsed .link-text { display: none; }
+        .toggle-btn { padding: 18px 25px; color: #000; cursor: pointer; font-size: 1.4rem; }
+        .nav-links { list-style: none; padding: 0; margin: 0; }
+        .nav-links li a {
+            display: flex; align-items: center; color: #000; font-weight: 700;
+            text-decoration: none; padding: 14px 25px; white-space: nowrap;
+        }
+        .nav-links li a:hover { background: rgba(255, 255, 255, 0.45); }
+        .nav-links li i { font-size: 1.25rem; min-width: 25px; }
+        .link-text { margin-left: 15px; }
+
+        /* Main Container */
+        .tradition-container {
+            margin-left: 70px;
+            padding: 50px 6% 100px 6%;
+            max-width: 1300px;
+        }
+
+        /* Hero Banner */
+        .tradition-hero {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 50px;
+        }
+        .tradition-hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, #00c853, #ffea00, #ff1744);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        .tradition-hero p {
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto 25px auto;
+            line-height: 1.6;
+        }
+
+        /* Section Headings */
+        .section-heading {
+            font-size: 2rem;
+            color: #ffcc00;
+            margin: 50px 0 25px 0;
+            border-left: 5px solid #00c853;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Overview Grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            align-items: center;
+        }
+        .overview-text h3 { color: #00c853; font-size: 1.5rem; margin-bottom: 12px; }
+        .overview-text p { line-height: 1.7; color: #ddd; margin-bottom: 15px; }
+        .overview-media img {
+            width: 100%;
+            border-radius: 16px;
+            border: 2px solid #ffcc00;
+            object-fit: cover;
+            height: 300px;
+        }
+
+        /* 2x2 Grid Layout */
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            padding: 25px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .glass-box:hover {
+            transform: translateY(-5px);
+            border-color: #ffcc00;
+        }
+        .glass-box img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 15px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+        .badge-green { background: #008844; color: #fff; }
+        .badge-yellow { background: #ffcc00; color: #000; }
+        .badge-red { background: #ee334e; color: #fff; }
+
+        .glass-box h3 { font-size: 1.4rem; margin-bottom: 8px; color: #fff; }
+        .glass-box p { font-size: 0.95rem; color: #ccc; line-height: 1.5; margin-bottom: 15px; }
+
+        .media-btn {
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.2s;
+            width: 100%;
+        }
+        .media-btn:hover { background: #ffd633; transform: scale(1.02); }
+
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .video-modal.active { display: flex; }
+        .modal-content {
+            background: #111;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid #ffcc00;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: -15px; right: -15px;
+            background: #ee334e;
+            color: white;
+            border: none;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .video-frame {
+            width: 100%;
+            height: 420px;
+            border-radius: 12px;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .overview-grid { grid-template-columns: 1fr; }
+            .tradition-container { margin-left: 0; padding: 20px 15px 90px 15px; }
+            .tradition-hero h1 { font-size: 2.1rem; }
+            .video-frame { height: 250px; }
+            .sidebar, .sidebar.collapsed {
+                width: 100% !important; height: 60px !important;
+                top: auto !important; bottom: 0 !important;
+                display: flex; flex-direction: row;
+                background: linear-gradient(to right, #008844, #ffcc00, #ee334e);
+            }
+            .sidebar .toggle-btn { display: none; }
+            .sidebar .nav-links { display: flex; flex-direction: row; width: 100%; justify-content: space-around; }
+            .sidebar .link-text { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar collapsed" id="sidebar">
+        <div class="toggle-btn" id="toggleBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i><span class="link-text">Home</span></a></li>
+            <li><a href="culture.html"><i class="fas fa-users"></i><span class="link-text">Culture</span></a></li>
+            <li><a href="history.html"><i class="fas fa-monument"></i><span class="link-text">History</span></a></li>
+            <li><a href="land.html"><i class="fas fa-mountain"></i><span class="link-text">Land</span></a></li>
+            <li><a href="animal.html"><i class="fas fa-hippo"></i><span class="link-text">Animals</span></a></li>
+            <li><a href="geography.html"><i class="fas fa-globe-africa"></i><span class="link-text">Geography</span></a></li>
+            <li><a href="hotel.html"><i class="fas fa-hotel"></i><span class="link-text">Hotels</span></a></li>
+            <li><a href="information.html"><i class="fas fa-info-circle"></i><span class="link-text">Info</span>]</a></li> 
+            <li><a href="donationhub.html"><i class="fas fa-hand-holding-heart"></i><span class="link-text">Donate</span></a></li>
+            <li><a href="emergency.html"><i class="fas fa-phone"></i><span class="link-text">Emergency</span></a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="tradition-container">
+        
+        <!-- HERO BANNER -->
+        <section class="tradition-hero">
+            <h1><i class="fas fa-landmark"></i> Ethiopian Traditions & Cultural Heritage</h1>
+            <p>Immerse yourself in centuries-old customs, community governance, sacred hospitality rituals, and festive seasonal games that define the soul of Ethiopia.</p>
+            <button class="media-btn" style="max-width: 260px;" onclick="openVideo('https://www.youtube.com/embed/videoseries?list=PL4fGSI1pDJn6puJdseH2Rt9sMvt9E2M4i', 'Ethiopian Cultural Heritage Showcase')">
+                <i class="fas fa-play-circle"></i> Watch Cultural Showcase
+            </button>
+        </section>
+
+        <!-- 1. THE COFFEE CEREMONY -->
+        <h2 class="section-heading"><i class="fas fa-coffee"></i> 1. The Ethiopian Coffee Ceremony (ቡና)</h2>
+        <section class="overview-grid">
+            <div class="overview-text">
+                <h3>The Heart of Hospitality & Community</h3>
+                <p>Coffee (<em>Bunna</em>) originated in the Kaffa region of Ethiopia. The traditional coffee ceremony is a daily ritual of hospitality, respect, and deep social bonding.</p>
+                <p>Green coffee beans are hand-roasted on a pan (<em>Mankesha</em>), ground using a wooden mortar and pestle, and brewed in a traditional clay pot called a <em>Jebena</em>. The coffee is served in small cups (<em>Cini</em>) across three rounds: <strong>Abol</strong> (the first and strongest), <strong>Tona</strong> (the second), and <strong>Baraka</strong> (the final blessing round). Fresh grass is often spread on the floor, and popcorn or roasted barley is served alongside.</p>
+            </div>
+            <div class="overview-media">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80" alt="Ethiopian Coffee Ceremony">
+            </div>
+        </section>
+
+        <!-- 2. CORE CULTURAL INSTITUTIONS & CUSTOMS -->
+        <h2 class="section-heading"><i class="fas fa-users"></i> 2. Governance & Conflict Resolution</h2>
+        <section class="grid-2x2">
+            <!-- Gadaa System -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Gadaa System">
+                    <span class="badge badge-green">UNESCO Heritage • Oromo Democracy</span>
+                    <h3>The Gadaa System (ጋዳ)</h3>
+                    <p>An ancient, democratic sociopolitical system practiced by the Oromo people. It regulates political, economic, social, and religious life through democratic leadership transitions every 8 years based on age grades, ensuring equity and peace.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/8mK5v9X2P1w', 'The Gadaa Democratic System')">
+                    <i class="fas fa-play"></i> Watch Gadaa Tradition
+                </button>
+            </div>
+
+            <!-- Shimgelna -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Shimgelna Elders">
+                    <span class="badge badge-yellow">Community Justice • ሽምግልና</span>
+                    <h3>Shimgelna (ሽምግልና)</h3>
+                    <p>A revered traditional conflict resolution system where respected community elders (<em>Shimagelewocht</em>) mediate disputes, land conflicts, and family disagreements. Through wisdom, patience, and dialogue, they restore harmony without court litigation.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/k9P2m8X1L4w', 'Shimgelna Elders Mediation')">
+                    <i class="fas fa-play"></i> Watch Shimgelna Custom
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. TRADITIONAL WEDDING & FESTIVE RITUALS -->
+        <h2 class="section-heading"><i class="fas fa-heart"></i> 3. Festive & Traditional Customs</h2>
+        <section class="grid-2x2">
+            <!-- Telosh -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Telosh Engagement Ceremony">
+                    <span class="badge badge-red">Wedding Tradition • ጠሎሽ</span>
+                    <h3>Telosh (ጠሎሽ)</h3>
+                    <p>A traditional pre-wedding engagement ritual where gifts, clothing, and tokens of appreciation are formally presented by the groom's family to the bride's family, symbolizing mutual respect and official union alliance.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/w4N8k3L2P9w', 'Ethiopian Cultural Wedding Rituals')">
+                    <i class="fas fa-play"></i> Watch Telosh Customs
+                </button>
+            </div>
+
+            <!-- Jeraf -->
+            <div class="glass-box">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="Jeraf Festival">
+                    <span class="badge badge-green">Festive Sport • ጀራፍ</span>
+                    <h3>Jeraf (ጀራፍ)</h3>
+                    <p>An energetic traditional horseback riding and whip-cracking game performed during holiday celebrations (such as Meskel). Riders showcase agility, courage, and horsemanship to the rhythm of cultural war chants.</p>
+                </div>
+                <button class="media-btn" onclick="openVideo('https://www.youtube.com/embed/v3L9k2M8P1w', 'Traditional Jeraf Horsemanship')">
+                    <i class="fas fa-play"></i> Watch Jeraf Performance
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. Yegena Chewata (Traditional Christmas Game) -->
+        <h2 class="section-heading"><i class="fas fa-futbol"></i> 4. Traditional Holiday Games</h2>
+        <section class="grid-2x2">
+            <!-- Yegena Chewata -->
+            <div class="glass-box" style="grid-column: 1 / -1;">
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 25px; align-items: center;">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Yegena Chewata" style="height: 220px; margin-bottom: 0;">
+                    <div>
+                        <span class="badge badge-yellow">Holiday Sport • የገና ጨዋታ</span>
+                        <h3>Yegena Chewata (የገና ጨዋታ)</h3>
+                        <p>Played during <em>Gena</em> (Ethiopian Christmas, celebrated on January 7th), this traditional field game resembles ancient field hockey. According to legend, when shepherds heard the news of Jesus Christ's birth in Bethlehem, they started playing passionately with sticks and a wooden ball, a tradition passed down for millennia.</p>
+                        <button class="media-btn" style="margin-top: 15px; max-width: 250px;" onclick="openVideo('https://www.youtube.com/embed/0fP1kX5T3-k', 'Yegena Chewata Christmas Game')">
+                            <i class="fas fa-play"></i> Watch Gena Chewata Match
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- VIDEO MODAL -->
+    <div class="video-modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeVideo()"><i class="fas fa-times"></i></button>
+            <h3 id="modalTitle" style="color: #ffcc00; margin-bottom: 12px;">Video Preview</h3>
+            <iframe class="video-frame" id="videoFrame" src="" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- AI CHAT BOX -->
+    <div class="ai-chat-wrapper">
+        <div class="chat-toggle" onclick="toggleChat()">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <span><i class="fa-solid fa-robot" style="margin-right: 6px;"></i> EthioTravel AI</span>
+                <i class="fa-solid fa-xmark" style="cursor: pointer;" onclick="toggleChat()"></i>
+            </div>
+            <div class="chat-content" id="chatContent">
+                <div class="ai-msg">Selam! Want to know more about the Coffee Ceremony, Gadaa system, or Gena traditions? Ask me!</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="userInput" placeholder="Ask AI anything..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        document.getElementById('toggleBtn').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        });
+
+        // Video Modal Controls
+        function openVideo(url, title) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('videoFrame').src = url + "?autoplay=1";
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeVideo() {
+            document.getElementById('videoFrame').src = "";
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        // Chat Box Controls
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatContent = document.getElementById('chatContent');
+            const message = input.value.trim();
+            if (!message) return;
+
+            chatContent.innerHTML += `<div class="user-msg" style="text-align:right; margin:10px; color:#2e7d32; font-weight:bold;">You: ${message}</div>`;
+            input.value = '';
+
+            const loadingDiv = document.createElement("div");
+            loadingDiv.className = "ai-msg";
+            loadingDiv.innerText = "Thinking...";
+            chatContent.appendChild(loadingDiv);
+            chatContent.scrollTop = chatContent.scrollHeight;
+
+            setTimeout(() => {
+                loadingDiv.innerText = "The Ethiopian coffee ceremony involves three rounds: Abol, Tona, and Baraka!";
+                chatContent.scrollTop = chatContent.scrollHeight;
+            }, 600);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === "Enter") sendMessage();
+        }
+    </script>
+</body>
+</html>
