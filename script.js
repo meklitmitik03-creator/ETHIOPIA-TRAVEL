@@ -42,3 +42,9 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(Server running on port ${PORT});
 });
+function toggleSidebar() {
+    const sb = document.getElementById('sidebar');
+    if (sb) {
+        sb.classList.toggle('collapsed');
+    }
+}
